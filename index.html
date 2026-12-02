@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Programação - Aperte o Play FM 87.9</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: radial-gradient(
+        ellipse at center,
+        #a000e8,
+        #57008c,
+        #160426
+    );
+    background-attachment: fixed;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.logo {
+    width: 85%;
+    max-width: 340px;
+}
+
+.frequencia {
+    font-size: 36px;
+    font-weight: 900;
+    color: #00e5ff;
+    -webkit-text-stroke: 1.5px black;
+}
+
+.rosa {
+    color: #ff00d4;
+}
+
+.cidade {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 23px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+button {
+    background: #35005c;
+    color: #00e5ff;
+    border: 1px solid #00e5ff;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover,
+button.ativo {
+    background: #00e5ff;
+    color: #200035;
+    box-shadow: 0 0 12px #00e5ff;
+}
+
+.grade {
+    max-width: 600px;
+    margin: auto;
+    padding: 0 18px;
+}
+
+.programa {
+    background: rgba(20, 0, 40, 0.85);
+    border: 1px solid #00cfff;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 0 10px #8500bc;
+}
+
+.horario {
+    color: #00e5ff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.nome {
+    color: #ff35df;
+    font-size: 19px;
+    font-weight: bold;
+    margin: 9px 0;
+}
+
+.apresentador {
+    color: white;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.dias {
+    color: #dddddd;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.especial {
+    border: 2px solid #ffc45f;
+    box-shadow: 0 0 15px #b87816;
+    background: linear-gradient(
+        135deg,
+        #180b25,
+        #34200c
+    );
+}
+
+.especial .nome {
+    color: #ffc45f;
+}
+
+.especial .horario {
+    color: #ffe083;
+}
+
+.especial .dias {
+    color: #ffc45f;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #dddddd;
+    font-size: 13px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<img class="logo"
+     src="logo_radio.png"
+     alt="Aperte o Play FM">
+
+<div class="frequencia">
+87.9 <span class="rosa">MHz</span>
+</div>
+
+<div class="cidade">
+PINHEIRO MACHADO - RS
+</div>
+
+<h1>GRADE DE PROGRAMAÇÃO</h1>
+
+</header>
+
+<div class="menu">
+
+<button class="ativo"
+onclick="mostrar('semana', this)">
+SEG - SEX
+</button>
+
+<button onclick="mostrar('sabado', this)">
+SÁBADO
+</button>
+
+<button onclick="mostrar('domingo', this)">
+DOMINGO
+</button>
+
+</div>
+
+
+<!-- PROGRAMAÇÃO DE SEGUNDA A SEXTA -->
+
+<div class="grade" id="semana">
+
+
+<div class="programa">
+
+<div class="horario">
+07:15 - 09:00
+</div>
+
+<div class="nome">
+CHIMARREANDO NA 87.9
+</div>
+
+<div class="dias">
+Segunda a sexta-feira
+</div>
+
+<div class="apresentador">
+Com Maurício Gantes
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+09:00 - 12:00
+</div>
+
+<div class="nome">
+ENCONTRO NA PLAY
+</div>
+
+<div class="dias">
+Segunda a sexta-feira
+</div>
+
+<div class="apresentador">
+Com Amaury Jr.
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+12:00 - 13:00
+</div>
+
+<div class="nome">
+FREQUÊNCIA NEWS
+</div>
+
+<div class="dias">
+Segunda a sexta-feira
+</div>
+
+<div class="apresentador">
+Com Liriane Medeiros
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+13:30 - 16:00
+</div>
+
+<div class="nome">
+PROGRAMA CLUBE PLAY
+</div>
+
+<div class="dias">
+Segunda a sexta-feira
+</div>
+
+<div class="apresentador">
+Com Carlos Daniel
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+16:00 - 19:00
+</div>
+
+<div class="nome">
+CONEXÃO PLAY
+</div>
+
+<div class="dias">
+Segunda a sexta-feira
+</div>
+
+<div class="apresentador">
+Com Liane Medeiros
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+20:00 - 22:00
+</div>
+
+<div class="nome">
+LOVE STORY
+</div>
+
+<div class="dias">
+Segunda a sexta-feira
+</div>
+
+<div class="apresentador">
+Com Igor Santos
+</div>
+
+</div>
+
+
+<div class="programa especial">
+
+<div class="horario">
+22:00 - 00:00
+</div>
+
+<div class="nome">
+LAR DE MARAVILHAS
+</div>
+
+<div class="dias">
+Terças, quintas e sextas-feiras
+</div>
+
+<div class="apresentador">
+Com SEUDEDEU, Yan e o
+"Pessoal da Produção" (Tiane)
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- PROGRAMAÇÃO DE SÁBADO -->
+
+<div class="grade" id="sabado" hidden>
+
+
+<div class="programa">
+
+<div class="horario">
+12:00 - 14:00
+</div>
+
+<div class="nome">
+VOZ MISSIONÁRIA
+</div>
+
+<div class="dias">
+Sábado
+</div>
+
+<div class="apresentador">
+Com Marcos Silveira
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+14:00 - 18:00
+</div>
+
+<div class="nome">
+SOM BRASIL
+</div>
+
+<div class="dias">
+Sábado
+</div>
+
+<div class="apresentador">
+Com Rodrigo Rodrigues
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+18:00 - 22:00
+</div>
+
+<div class="nome">
+MÚSICA E PROSA
+</div>
+
+<div class="dias">
+Sábado
+</div>
+
+<div class="apresentador">
+Com Rogério Moura e Moura Jr.
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="horario">
+22:00 - 03:00
+</div>
+
+<div class="nome">
+ALMA DANCE
+</div>
+
+<div class="dias">
+Sábado até domingo de madrugada
+</div>
+
+<div class="apresentador">
+Mixado por DJ TECH
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- PROGRAMAÇÃO DE DOMINGO -->
+
+<div class="grade" id="domingo" hidden>
+
+
+<div class="programa">
+
+<div class="horario">
+00:00 - 03:00
+</div>
+
+<div class="nome">
+ALMA DANCE
+</div>
+
+<div class="dias">
+Continuação da programação de sábado
+</div>
+
+<div class="apresentador">
+Mixado por DJ TECH
+</div>
+
+</div>
+
+
+<div class="programa">
+
+<div class="nome">
+DEMAIS HORÁRIOS
+</div>
+
+<div class="apresentador">
+Em breve, mais informações.
+</div>
+
+</div>
+
+
+</div>
+
+
+<footer>
+
+APERTE O PLAY FM 87.9
+
+<br><br>
+
+A RÁDIO QUE TE CONECTA!
+
+<br><br>
+
+PINHEIRO MACHADO - RS
+
+</footer>
+
+
+<script>
+
+function mostrar(dia, botao) {
+
+    document.querySelectorAll('.grade')
+        .forEach(function(item) {
+            item.hidden = true;
+        });
+
+    document.getElementById(dia).hidden = false;
+
+    document.querySelectorAll('.menu button')
+        .forEach(function(item) {
+            item.classList.remove('ativo');
+        });
+
+    botao.classList.add('ativo');
+}
+
+</script>
+
+</body>
+
+</html>
